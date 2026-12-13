@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adverdict"
+version = "0.1.0"
+description = "AdVerdict campaign allocation agent and independent evaluator"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai==1.65.0",
+    "httpx==0.28.1",
+    "pillow==12.3.0",
+    "pydantic==2.11.7",
+    "pydantic-settings==2.15.0",
+    "python-dotenv==1.2.1",
+    "PyYAML==6.0.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.4.1",
+    "pytest-asyncio==1.4.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
